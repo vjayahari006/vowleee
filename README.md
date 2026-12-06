@@ -1,34 +1,27 @@
-# VOWLEE Website
+# VOWLEE — Responsive Git-ready website
 
-A responsive, multi-step celebration-page enquiry website based on the supplied hand-drawn page sketches.
+All website files are in this one folder (no subfolders).
 
-## Included
-- `index.html` — page structure and all screens
-- `styles.css` — responsive styling and model previews
-- `app.js` — category/model/photo selection, photo previews, contact summary and WhatsApp handoff
-- `assets/logo.png` — Vowlee logo
+## Files
+- `index.html` — website screens
+- `styles.css` — responsive styling
+- `app.js` — navigation, validation, photo preview and WhatsApp actions
+- `logo.png` — Vowlee logo
+- `web3.html`, `web2.html`, `webpage 1.html` — replace these demo placeholders with your actual demo HTML files
 
 ## Run locally
-1. Extract the ZIP.
-2. Open the folder in VS Code.
-3. Run a local server, for example:
-   `python -m http.server 8000`
-4. Open `http://localhost:8000`.
+From this folder run `python -m http.server 8000` and open `http://localhost:8000`.
 
-You can also open `index.html` directly in a browser, but a local server is recommended.
+## WhatsApp contacts
+- +91 70922 10880
+- +91 86107 04653
+
+The direct WhatsApp buttons open the correct chat with enquiry details prefilled. Photo-share buttons use the device share sheet when file sharing is supported. Choose WhatsApp and the intended contact, then press Send. A normal `wa.me` link cannot both preselect a recipient and attach photos. If file sharing is unsupported, the chat opens and photos must be attached manually.
+
+## Photo/backend limitation
+Photos are previewed locally in the visitor's browser. This static website does not upload files or store enquiries. To receive photos and enquiry records automatically, connect secure backend/storage (such as Supabase or Firebase). Never put private API keys in browser JavaScript.
 
 ## Before publishing
-1. WhatsApp request buttons are configured for both contacts: +91 70922 10880 and +91 86107 0406530. Click each button and press Send in WhatsApp to notify both.
-2. The current version is a front-end prototype. Uploaded photos are previewed in the visitor's browser; they are not uploaded to a server or stored for your business.
-3. To receive enquiries and uploaded images online, connect a backend/storage service (for example Supabase or Firebase) and configure secure upload rules.
-4. Replace the placeholder email address in the footer if needed.
-
-No build tools or npm packages are required.
-
-
-## New category demo flow
-When a visitor selects an occasion, Vowlee asks whether they want to see a sample demo page.
-- "Yes, show me a demo" opens a category-specific sample preview.
-- "Continue with this occasion" moves to the six design models.
-- "No, continue without preview" closes the prompt; the visitor can use the normal Continue button.
-The demo uses illustrative sample artwork blocks, not real customer photographs.
+- Replace the three demo placeholders with your actual demo HTML contents, preserving filenames.
+- Confirm the sample prices in `index.html` and change them to your real prices.
+- Test the share sheet on the actual Android/iPhone browser.
