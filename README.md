@@ -1,34 +1,30 @@
-# VOWLEE — Premium Responsive Celebration Website
+# VOWLEE — Premium Celebration Website
 
-All files are in one folder. No nested folders are required.
+All files are in one flat folder for GitHub Pages.
 
 ## Files
-- `index.html` — Vowlee website and booking/enquiry flow
-- `styles.css` — responsive premium sage / warm ivory / champagne theme
-- `app.js` — navigation, validation, photo previews, share sheet and WhatsApp links
-- `logo.png` — Vowlee logo
-- `web1.html` — Tamil wedding demo (primary demo)
-- `web2.html` — The Ever After wedding demo
-- `web3.html` — Tamil wedding surprise demo
+- `index.html` — main booking journey
+- `styles.css` — premium forest-green, champagne-gold theme and responsive layout
+- `app.js` — navigation, demo routing, photo selection, form validation and sharing
+- `logo.png` — Vowlee brand logo
+- `web1.html` — Tamil Wedding sample
+- `web2.html` — The Ever After sample
+- `web3.html` — Tamil Wedding Surprise sample
 
-## Demo behaviour
-Selecting an occasion opens a confirmation. Choosing “Yes, show me a demo” embeds the full `web1.html` demo inside a preview window. The preview has “Back to VOWLEE”, a close button, “Open in new tab”, and “Continue with this occasion”. The demo HTML pages also have a fixed “Back to VOWLEE” button.
-
-The design selection page links to all three demos.
-
-## Run locally
-Run `python -m http.server 8000` from this folder, then open `http://localhost:8000`.
+## Demo routing
+After choosing an occasion and selecting Yes, show me a demo, the site opens the closest available sample: Wedding → web1, Proposal → web3, Memories/Anniversary → web2, Birthday → web3 sample. All demos include a Back to VOWLEE control. These are wedding-themed samples, not fully separate birthday/anniversary templates.
 
 ## WhatsApp contacts
 - +91 70922 10880
 - +91 86107 04653
 
-Enquiry buttons open the matching WhatsApp chat with the customer details prefilled. The photo-share buttons use the browser/device share sheet when supported. The customer must choose WhatsApp and the recipient, then press Send. A normal WhatsApp link cannot preselect a recipient and attach photos at the same time.
+The two detail buttons open the corresponding WhatsApp chat with the enquiry text prefilled. The Share photos + order details button uses the device Web Share sheet on supported secure mobile browsers. The customer must choose WhatsApp, choose a recipient, and press Send. Repeat for the other number if both should receive it. A website cannot silently send WhatsApp messages or force a recipient selection through a normal wa.me link.
 
-## Important backend limitation
-This is a static GitHub Pages website. Photo files are selected and previewed in the browser; they are not uploaded to a server or permanently stored. Automatic delivery/storage requires a secure backend and storage provider (for example Supabase or Firebase). Do not put secret API keys in `app.js`.
+## Photo storage limitation
+Photos are previewed locally and can be shared from supported mobile browsers. This static GitHub Pages site does not upload or permanently store customer photos. Automatic storage and delivery links require a backend/storage service such as Supabase or Firebase and configured credentials.
 
-## Before publishing
-- Confirm sample prices in `index.html`.
-- Test photo sharing on an Android/iPhone device over HTTPS.
-- Replace demo HTML only if you want different demo designs; keep filenames unchanged.
+## Pricing
+Packages are presented as custom-quote options because Vowlee's actual prices have not been supplied. Update package descriptions or prices in `index.html` when confirmed.
+
+## Run locally
+Run `python -m http.server 8000` in this folder and open `http://localhost:8000`.

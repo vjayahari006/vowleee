@@ -42,16 +42,24 @@
     state.category = card.dataset.category;
     $('toModels').disabled = false;
     $('categoryNote').textContent = `Selected: ${state.category}`;
-    $('categoryModalText').textContent = `Would you like to open the full sample demo website before choosing your ${state.category.toLowerCase()} design?`;
+    $('categoryModalText').textContent = `Would you like to preview a sample website before choosing your ${state.category.toLowerCase()} design? The final page will be personalised for your occasion.`;
     openModal('categoryModal');
   }));
+  const DEMOS = {
+    Wedding: { file: 'web1.html', label: 'TAMIL WEDDING · WEB 1' },
+    Proposal: { file: 'web3.html', label: 'TAMIL SURPRISE · WEB 3' },
+    Memories: { file: 'web2.html', label: 'THE EVER AFTER · WEB 2' },
+    Anniversary: { file: 'web2.html', label: 'THE EVER AFTER · WEB 2' },
+    Birthday: { file: 'web3.html', label: 'SURPRISE SAMPLE · WEB 3' },
+    'Other celebration': { file: 'web1.html', label: 'TAMIL WEDDING · WEB 1' }
+  };
   function showFullDemo() {
     closeModal('categoryModal');
     const frame = $('demoFrame');
-    // web1 is the primary complete sample page. Customers can open the other demos from the design screen.
-    frame.src = 'web1.html';
-    $('demoPreviewLabel').textContent = `SAMPLE DEMO · ${state.category.toUpperCase()} EXPERIENCE`;
-    $('openDemoNewTab').href = 'web1.html';
+    const demo = DEMOS[state.category] || DEMOS.Wedding;
+    frame.src = demo.file;
+    $('demoPreviewLabel').textContent = `SAMPLE DEMO · ${demo.label}`;
+    $('openDemoNewTab').href = demo.file;
     openModal('demoModal');
   }
   $('previewDemoBtn')?.addEventListener('click', showFullDemo);
@@ -118,7 +126,7 @@
     return [
       'Hello Vowlee! I would like to create a celebration page.', `Vowlee contact: ${contact.label}`,
       `Occasion: ${state.category}`, `Design: ${state.model}`, `Package: ${state.package}`,
-      `Photo set: ${state.photoCount}`, `Photos selected: ${state.files.length}`,
+      `Photo set: ${state.photoCount}`, `Photos selected: ${state.files.length}`, `Photo filenames: ${state.files.map(f => f.name).join(', ') || 'Not attached'}`,
       `Name: ${c.name || ''}`, `Name(s) to display: ${c.celebrant || ''}`, `Event date: ${c.eventDate || ''}`, `Email: ${c.email || ''}`, `Phone: ${c.phone || ''}`,
       `Instagram: ${c.instagram || ''}`, `Note: ${c.message || ''}`, 'Please share the next steps.'
     ].join('\n');
@@ -138,19 +146,24 @@
   }
   $('whatsappBtn')?.addEventListener('click', () => openWhatsApp(CONTACTS.one));
   $('whatsappBtn2')?.addEventListener('click', () => openWhatsApp(CONTACTS.two));
-  async function sharePhotos(contact) {
-    if (!state.files.length) { openWhatsApp(contact); return; }
-    const text = messageFor(contact);
-    if (window.isSecureContext && navigator.share && navigator.canShare) {
-      try {
-        const payload = { title:'Vowlee enquiry', text, files:state.files };
-        if (navigator.canShare({files:state.files})) { await navigator.share(payload); toast('Choose WhatsApp and the intended contact in the share menu, then press Send.'); return; }
-      } catch (err) { if (err?.name === 'AbortError') return; console.warn('Native file share unavailable',err); }
+  $('sharePhotosAll')?.addEventListener('click', async () => {
+    if (!state.files.length) {
+      toast('Please upload at least one photo before sharing.');
+      go(3);
+      return;
     }
-    openWhatsApp(contact); toast('This browser cannot share files directly. Attach the selected photos manually in WhatsApp.');
-  }
-  $('sharePhotos1')?.addEventListener('click', () => sharePhotos(CONTACTS.one));
-  $('sharePhotos2')?.addEventListener('click', () => sharePhotos(CONTACTS.two));
+    if (!(window.isSecureContext && navigator.share && navigator.canShare && navigator.canShare({ files: state.files }))) {
+      toast('This browser cannot attach files from the share menu. Open a WhatsApp contact and attach the photos manually.');
+      openWhatsApp(CONTACTS.one);
+      return;
+    }
+    try {
+      await navigator.share({ title: 'Vowlee order request', text: messageFor({ label: 'VOWLEE enquiry' }), files: state.files });
+      toast('Choose WhatsApp, select the contact, and press Send. Repeat for the second number if needed.');
+    } catch (err) {
+      if (err?.name !== 'AbortError') { console.error(err); toast('Sharing was not completed. Please try again.'); }
+    }
+  });
 
   $('startAgain')?.addEventListener('click', () => {
     state.category=''; state.model='Eternal'; state.photoCount=5; state.files=[]; state.contact={}; state.package='Not selected';
