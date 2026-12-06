@@ -87,11 +87,11 @@
 <div class="linked-demo-panel">
 <p class="eyebrow">YOUR DEMO WEBSITES</p>
 <h3>Open a sample website</h3>
-<p>Put your existing HTML files inside the <code>demos</code> folder with these exact names:</p>
+<p>Open a complete sample celebration website. Each demo includes a Back to VOWLEE button.</p>
 <div class="linked-demo-list">
-<a href="web3.html" rel="noopener" target="_blank">Demo 1 · web3</a>
-<a href="web2.html" rel="noopener" target="_blank">Demo 2 · web2</a>
-<a href="webpage%201.html" rel="noopener" target="_blank">Demo 3 · webpage 1</a>
+<a href="web1.html" rel="noopener" target="_blank">Demo 1 · Tamil Wedding</a>
+<a href="web2.html" rel="noopener" target="_blank">Demo 2 · Ever After</a>
+<a href="web3.html" rel="noopener" target="_blank">Demo 3 · Wedding Surprise</a>
 </div>
 </div>
 <div class="step-actions"><button class="text-btn" data-back="1" type="button">← Back</button><button class="primary-btn" data-next="3" type="button">Continue →</button></div>
@@ -126,7 +126,7 @@
 <article class="price-card">
 <p class="price-label">THE ESSENTIAL</p><h3>Little Moments</h3>
 <p class="price-amount">₹499 <small>/ page</small></p>
-<ul><li>One celebration page</li><li>Up to 3 photos</li><li>One selected design</li><li>Personal message section</li></ul>
+<ul><li>One celebration page</li><li>Up to 6 photos</li><li>One selected design</li><li>Personal message section</li></ul>
 <button class="price-select" data-package="Essential — ₹499" type="button">Choose Essential</button>
 </article>
 <article class="price-card featured">
@@ -139,7 +139,7 @@
 <article class="price-card">
 <p class="price-label">THE PERSONAL</p><h3>Forever Keepsake</h3>
 <p class="price-amount">₹1,499 <small>/ page</small></p>
-<ul><li>Personalised premium page</li><li>Up to 10 photos</li><li>Custom story and styling</li><li>Priority design revisions</li><li>Shareable page link</li></ul>
+<ul><li>Personalised premium page</li><li>Up to 6 photos</li><li>Custom story and styling</li><li>Priority design revisions</li><li>Shareable page link</li></ul>
 <button class="price-select" data-package="Personal — ₹1,499" type="button">Choose Personal</button>
 </article>
 </div>
@@ -147,13 +147,15 @@
 <div class="step-actions"><button class="text-btn" data-back="3" type="button">← Back</button><button class="primary-btn" data-next="5" type="button">Continue to contact →</button></div>
 </section><section class="screen" id="screen-5">
 <div class="section-heading">
-<p class="eyebrow">STEP 04 · LET'S CONNECT</p>
+<p class="eyebrow">STEP 05 · LET'S CONNECT</p>
 <h2>Where can we reach you?</h2>
 <p>Share your contact details so the Vowlee team can discuss your page.</p>
 </div>
 <div class="contact-layout">
 <form class="contact-form" id="contactForm">
 <label>Your name<input maxlength="70" name="name" placeholder="Enter your name" required="" type="text"/></label>
+<label>Name(s) to display <span class="optional">Optional</span><input maxlength="100" name="celebrant" placeholder="Couple, birthday person or special name" type="text"/></label>
+<label>Event date <span class="optional">Optional</span><input name="eventDate" type="date"/></label>
 <label>Email address<input name="email" placeholder="you@example.com" required="" type="email"/></label>
 <label>Phone number<input maxlength="18" name="phone" placeholder="+91 98765 43210" required="" type="tel"/></label>
 <label>Instagram username <span class="optional">Optional</span><input name="instagram" placeholder="@yourusername" type="text"/></label>
@@ -202,10 +204,15 @@
 </section>
 </div>
 <div aria-hidden="true" class="demo-backdrop" id="demoModal">
-<section aria-labelledby="demoTitle" aria-modal="true" class="demo-window" role="dialog">
+<section aria-labelledby="demoPreviewLabel" aria-modal="true" class="demo-window" role="dialog">
 <div class="demo-topline"><span class="demo-brand">VOWLEE<small>THE ART OF SPECIAL MOMENTS</small></span><button aria-label="Close demo" class="modal-close demo-close" id="closeDemoBtn" type="button">×</button></div>
-<div class="demo-content"><p class="eyebrow">A SAMPLE CELEBRATION PAGE</p><h2 id="demoTitle">A beautiful moment</h2><p class="demo-subtitle" id="demoSubtitle">A little story, made to last forever.</p><div class="demo-photo-row"><div class="demo-photo demo-photo-one"></div><div class="demo-photo demo-photo-two"></div><div class="demo-photo demo-photo-three"></div></div><p class="demo-story" id="demoStory">Every special moment deserves its own little place.</p><div class="demo-date">MADE WITH LOVE · VOWLEE</div></div>
-<div class="demo-footer"><span>Sample preview · Your page will be personalised</span><button class="primary-btn" id="confirmDemoBtn" type="button">Continue with this occasion →</button></div>
+<div class="demo-preview-toolbar">
+  <button class="text-btn" id="backFromDemoBtn" type="button">← Back to VOWLEE</button>
+  <span id="demoPreviewLabel">DEMO WEBSITE · WEB1</span>
+  <a href="web1.html" id="openDemoNewTab" target="_blank" rel="noopener">Open in new tab ↗</a>
+</div>
+<div class="demo-iframe-wrap"><iframe id="demoFrame" title="Vowlee sample celebration website" src="about:blank" loading="lazy"></iframe></div>
+<div class="demo-footer"><span>This is a sample website. Your customer's photos and details will be personalised.</span><button class="primary-btn" id="confirmDemoBtn" type="button">Continue with this occasion →</button></div>
 </section>
 </div><footer><span>© <span id="year"></span> VOWLEE</span><span>THE ART OF SPECIAL MOMENTS</span><a href="mailto:hello@vowlee.com">Get in touch</a></footer>
 <div aria-live="polite" class="toast" id="toast" role="status"></div>

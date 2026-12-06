@@ -36,28 +36,40 @@
     const nav = $('nav'); nav.classList.toggle('open'); $('menuBtn').setAttribute('aria-expanded', String(nav.classList.contains('open')));
   });
 
-  const titleMap = {Birthday:'A day made just for you',Wedding:'Two hearts. One beautiful forever.',Proposal:'The beginning of our always',Memories:'Little moments, forever treasured',Anniversary:'Another year. A thousand memories.','Other celebration':'A day worth celebrating'};
-  const subtitleMap = {Birthday:'A celebration filled with love, laughter and wishes.',Wedding:'A timeless celebration of your love story.',Proposal:'One special question. A memory for a lifetime.',Memories:'Every photograph holds a story worth keeping.',Anniversary:'Celebrating the beautiful journey you share.','Other celebration':'Your special day, told in your own way.'};
-  const storyMap = {Birthday:'Gather the people, photographs and little details that make this birthday unforgettable.',Wedding:'Bring your favourite photographs, your story and the details of your special day together in one elegant celebration page.',Proposal:'Capture the surprise, the question and the answer. Create a page to revisit the moment your next chapter began.',Memories:'A collection of favourite photographs, meaningful notes and moments you never want to forget.',Anniversary:'Celebrate the years behind you and the memories still waiting to be made.','Other celebration':'Make room for your photographs, heartfelt words and all the little details that make your occasion yours.'};
   document.querySelectorAll('.category-card').forEach(card => card.addEventListener('click', () => {
     document.querySelectorAll('.category-card').forEach(c => c.classList.remove('selected'));
-    card.classList.add('selected'); state.category = card.dataset.category; $('toModels').disabled = false;
+    card.classList.add('selected');
+    state.category = card.dataset.category;
+    $('toModels').disabled = false;
     $('categoryNote').textContent = `Selected: ${state.category}`;
-    $('categoryModalText').textContent = `Would you like to preview a sample ${state.category.toLowerCase()} website before choosing your design?`;
+    $('categoryModalText').textContent = `Would you like to open the full sample demo website before choosing your ${state.category.toLowerCase()} design?`;
     openModal('categoryModal');
   }));
-  $('previewDemoBtn')?.addEventListener('click', () => {
-    closeModal('categoryModal'); const c = state.category || 'Other celebration';
-    $('demoTitle').textContent = titleMap[c] || titleMap['Other celebration'];
-    $('demoSubtitle').textContent = subtitleMap[c] || subtitleMap['Other celebration'];
-    $('demoStory').textContent = storyMap[c] || storyMap['Other celebration']; openModal('demoModal');
-  });
-  $('skipDemoBtn')?.addEventListener('click', () => closeModal('categoryModal'));
+  function showFullDemo() {
+    closeModal('categoryModal');
+    const frame = $('demoFrame');
+    // web1 is the primary complete sample page. Customers can open the other demos from the design screen.
+    frame.src = 'web1.html';
+    $('demoPreviewLabel').textContent = `SAMPLE DEMO · ${state.category.toUpperCase()} EXPERIENCE`;
+    $('openDemoNewTab').href = 'web1.html';
+    openModal('demoModal');
+  }
+  $('previewDemoBtn')?.addEventListener('click', showFullDemo);
+  $('skipDemoBtn')?.addEventListener('click', () => { closeModal('categoryModal'); go(2); });
   $('closeCategoryModal')?.addEventListener('click', () => closeModal('categoryModal'));
-  $('closeDemoBtn')?.addEventListener('click', () => closeModal('demoModal'));
-  $('confirmDemoBtn')?.addEventListener('click', () => { closeModal('demoModal'); go(2); });
-  ['categoryModal','demoModal'].forEach(id => $(id)?.addEventListener('click', e => { if (e.target.id === id) closeModal(id); }));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal('categoryModal'); closeModal('demoModal'); } });
+  function closeFullDemo() {
+    closeModal('demoModal');
+    $('demoFrame').src = 'about:blank';
+  }
+  $('closeDemoBtn')?.addEventListener('click', closeFullDemo);
+  $('backFromDemoBtn')?.addEventListener('click', closeFullDemo);
+  $('confirmDemoBtn')?.addEventListener('click', () => { closeFullDemo(); go(2); });
+  ['categoryModal','demoModal'].forEach(id => $(id)?.addEventListener('click', e => {
+    if (e.target.id === id) { if (id === 'demoModal') closeFullDemo(); else closeModal(id); }
+  }));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeModal('categoryModal'); closeFullDemo(); }
+  });
   $('toModels')?.addEventListener('click', () => { if (!state.category) return toast('Please choose an occasion first.'); go(2); });
 
   document.querySelectorAll('.model-card').forEach(card => card.addEventListener('click', () => {
@@ -107,15 +119,16 @@
       'Hello Vowlee! I would like to create a celebration page.', `Vowlee contact: ${contact.label}`,
       `Occasion: ${state.category}`, `Design: ${state.model}`, `Package: ${state.package}`,
       `Photo set: ${state.photoCount}`, `Photos selected: ${state.files.length}`,
-      `Name: ${c.name || ''}`, `Email: ${c.email || ''}`, `Phone: ${c.phone || ''}`,
+      `Name: ${c.name || ''}`, `Name(s) to display: ${c.celebrant || ''}`, `Event date: ${c.eventDate || ''}`, `Email: ${c.email || ''}`, `Phone: ${c.phone || ''}`,
       `Instagram: ${c.instagram || ''}`, `Note: ${c.message || ''}`, 'Please share the next steps.'
     ].join('\n');
   }
   $('contactForm')?.addEventListener('submit', e => {
     e.preventDefault(); const form = e.currentTarget; if (!form.reportValidity()) return;
     if (!state.category) { toast('Please choose an occasion first.'); go(1); return; }
+    if (state.package === 'Not selected') { toast('Please choose a package first.'); go(4); return; }
     state.contact = Object.fromEntries(new FormData(form).entries());
-    const rows = [['Occasion',state.category],['Design',state.model],['Package',state.package],['Photo set',`${state.photoCount} photos`],['Uploaded',`${state.files.length} photos`],['Name',state.contact.name],['Email',state.contact.email],['Phone',state.contact.phone]];
+    const rows = [['Occasion',state.category],['Design',state.model],['Package',state.package],['Photo set',`${state.photoCount} photos`],['Uploaded',`${state.files.length} photos`],['Name',state.contact.name],['Email',state.contact.email],['Phone',state.contact.phone],['Name(s) to display',state.contact.celebrant || 'Not provided'],['Event date',state.contact.eventDate || 'Not provided'],['Instagram',state.contact.instagram || 'Not provided'],['Note',state.contact.message || 'Not provided']];
     $('finalSummary').innerHTML = rows.map(([k,v]) => `<div><span>${escapeHTML(k)}</span><b>${escapeHTML(v)}</b></div>`).join(''); go(6);
   });
   function openWhatsApp(contact) {
@@ -128,7 +141,7 @@
   async function sharePhotos(contact) {
     if (!state.files.length) { openWhatsApp(contact); return; }
     const text = messageFor(contact);
-    if (navigator.share && navigator.canShare) {
+    if (window.isSecureContext && navigator.share && navigator.canShare) {
       try {
         const payload = { title:'Vowlee enquiry', text, files:state.files };
         if (navigator.canShare({files:state.files})) { await navigator.share(payload); toast('Choose WhatsApp and the intended contact in the share menu, then press Send.'); return; }
@@ -141,7 +154,7 @@
 
   $('startAgain')?.addEventListener('click', () => {
     state.category=''; state.model='Eternal'; state.photoCount=5; state.files=[]; state.contact={}; state.package='Not selected';
-    $('contactForm').reset(); $('photoInput').value=''; renderPhotos();
+    $('contactForm').reset(); $('photoInput').value=''; closeModal('categoryModal'); closeFullDemo(); renderPhotos();
     document.querySelectorAll('.category-card').forEach(c=>c.classList.remove('selected'));
     document.querySelectorAll('.model-card').forEach(c=>c.classList.toggle('selected',c.dataset.model==='Eternal'));
     document.querySelectorAll('.price-select').forEach(c=>c.classList.remove('chosen'));

@@ -1,27 +1,34 @@
-# VOWLEE — Responsive Git-ready website
+# VOWLEE — Premium Responsive Celebration Website
 
-All website files are in this one folder (no subfolders).
+All files are in one folder. No nested folders are required.
 
 ## Files
-- `index.html` — website screens
-- `styles.css` — responsive styling
-- `app.js` — navigation, validation, photo preview and WhatsApp actions
+- `index.html` — Vowlee website and booking/enquiry flow
+- `styles.css` — responsive premium sage / warm ivory / champagne theme
+- `app.js` — navigation, validation, photo previews, share sheet and WhatsApp links
 - `logo.png` — Vowlee logo
-- `web3.html`, `web2.html`, `webpage 1.html` — replace these demo placeholders with your actual demo HTML files
+- `web1.html` — Tamil wedding demo (primary demo)
+- `web2.html` — The Ever After wedding demo
+- `web3.html` — Tamil wedding surprise demo
+
+## Demo behaviour
+Selecting an occasion opens a confirmation. Choosing “Yes, show me a demo” embeds the full `web1.html` demo inside a preview window. The preview has “Back to VOWLEE”, a close button, “Open in new tab”, and “Continue with this occasion”. The demo HTML pages also have a fixed “Back to VOWLEE” button.
+
+The design selection page links to all three demos.
 
 ## Run locally
-From this folder run `python -m http.server 8000` and open `http://localhost:8000`.
+Run `python -m http.server 8000` from this folder, then open `http://localhost:8000`.
 
 ## WhatsApp contacts
 - +91 70922 10880
 - +91 86107 04653
 
-The direct WhatsApp buttons open the correct chat with enquiry details prefilled. Photo-share buttons use the device share sheet when file sharing is supported. Choose WhatsApp and the intended contact, then press Send. A normal `wa.me` link cannot both preselect a recipient and attach photos. If file sharing is unsupported, the chat opens and photos must be attached manually.
+Enquiry buttons open the matching WhatsApp chat with the customer details prefilled. The photo-share buttons use the browser/device share sheet when supported. The customer must choose WhatsApp and the recipient, then press Send. A normal WhatsApp link cannot preselect a recipient and attach photos at the same time.
 
-## Photo/backend limitation
-Photos are previewed locally in the visitor's browser. This static website does not upload files or store enquiries. To receive photos and enquiry records automatically, connect secure backend/storage (such as Supabase or Firebase). Never put private API keys in browser JavaScript.
+## Important backend limitation
+This is a static GitHub Pages website. Photo files are selected and previewed in the browser; they are not uploaded to a server or permanently stored. Automatic delivery/storage requires a secure backend and storage provider (for example Supabase or Firebase). Do not put secret API keys in `app.js`.
 
 ## Before publishing
-- Replace the three demo placeholders with your actual demo HTML contents, preserving filenames.
-- Confirm the sample prices in `index.html` and change them to your real prices.
-- Test the share sheet on the actual Android/iPhone browser.
+- Confirm sample prices in `index.html`.
+- Test photo sharing on an Android/iPhone device over HTTPS.
+- Replace demo HTML only if you want different demo designs; keep filenames unchanged.
